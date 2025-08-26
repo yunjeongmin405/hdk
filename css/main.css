@@ -1,0 +1,1190 @@
+@charset "utf-8";
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+@font-face {
+    font-family: 'tarantino';
+    src: url('../font/tarantino/Tarantino-\ PERSONAL\ USE\ ONLY.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'quetine';
+    src: url('../font/quetine/Quetine.ttf') format('truetype');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 10px;
+    font-family: 'pretendard';
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    font-size: 1.8rem;
+}
+
+h1 {
+    font-family: 'tarantino';
+    font-size: 8rem;
+    font-weight: 400;
+}
+
+h2 {
+    font-size: 2.4rem;
+}
+
+h3 {
+    font-size: 2rem;
+}
+
+p {
+    font-size: 1.6rem;
+}
+
+/* 헤더 */
+header {
+    width: 100%;
+    height: 72px;
+    top: 0;
+    position: fixed;
+    z-index: 999;
+    background-color: none;
+    transition: .5s;
+}
+
+header.bcc {
+    background-color: black;
+}
+
+/* 상단 fixed 네비게이션 배치 */
+header>.inner {
+    margin: 16px auto;
+    width: 95%;
+    display: flex;
+    justify-content: space-between;
+}
+
+header .logo {
+    width: 300px;
+    height: 40px;
+    background: url(../images/header/logo-01.png) no-repeat center/contain;
+    top: 20px;
+}
+
+header .menu-btn {
+    width: 26px;
+    height: 20px;
+    margin: 10px 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.menu-btn span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: white;
+}
+
+/* 히든 메뉴 영역 시작 */
+header .bg {
+    background-color: black;
+    opacity: 0;
+    position: absolute;
+    transition: .5s;
+    visibility: hidden;
+}
+
+header .menu {
+    width: 730px;
+    height: 100vh;
+    background-color: white;
+    position: absolute;
+    top: 0;
+    right: -100%;
+    transition: .5s;
+    /* z-index: 999; */
+}
+
+header .menu.hidden {
+    right: 0;
+}
+
+header .bg {
+    width: 100%;
+    height: 100vh;
+    background-color: black;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* 히든메뉴-버튼 */
+header .menu .search-btn {
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    top: 24px;
+    right: 90px;
+    cursor: pointer;
+    z-index: 9;
+}
+
+header .menu .search-btn:before {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 18px;
+    border: 3px solid #DB5800;
+    border-radius: 100%;
+}
+
+header .menu .search-btn:after {
+    content: '';
+    display: block;
+    background-color: #DB5800;
+    width: 12px;
+    height: 3px;
+    bottom: 5px;
+    right: 0;
+    position: absolute;
+    rotate: 45deg;
+}
+
+header .menu .x-btn {
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    right: 40px;
+    top: 24px;
+    cursor: pointer;
+    z-index: 9;
+}
+
+header .menu .x-btn::before,
+header .menu .x-btn::after {
+    content: '';
+    display: block;
+    width: 37px;
+    height: 3px;
+    background-color: #DB5800;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 13px;
+    left: -3px;
+}
+
+header .menu .x-btn::after {
+    transform: rotate(-45deg);
+}
+
+/* 히든메뉴 내용물 틀 */
+header .menu nav {
+    position: absolute;
+    top: 50%;
+    transform: translate(0, -50%);
+    padding: 80px;
+}
+
+header .menu nav>ul {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+header .menu nav>ul>li {
+    width: 33.33333%;
+    height: 35vh;
+    border-left: 1px solid #9F9F9F;
+    border-top: 1px solid #9F9F9F;
+    padding: 20px 40px;
+}
+
+/* 히든메뉴-선 */
+header .menu nav>ul>li:nth-child(1),
+header .menu nav>ul>li:nth-child(2),
+header .menu nav>ul>li:nth-child(3) {
+    border-top: none;
+}
+
+header .menu nav>ul>li:nth-child(1),
+header .menu nav>ul>li:nth-child(4) {
+    border-left: none;
+}
+
+/* 선 끊김 효과 */
+header .menu nav:before,
+header .menu nav:after {
+    content: '';
+    display: block;
+    background-color: white;
+    height: 40px;
+    width: 30px;
+    position: absolute;
+    top: 50%;
+}
+
+header .menu nav:before {
+    left: 37%;
+    transform: translate(-50%, -50%)
+}
+
+header .menu nav:after {
+    right: 37%;
+    transform: translate(50%, -50%)
+}
+
+/* 히든메뉴-메인메뉴 */
+header .menu nav>ul>li>a {
+    color: black;
+    font-size: 2.4rem;
+    font-weight: 600;
+}
+
+/* 히든메뉴-서브메뉴 */
+header .menu nav>ul>li>ul>li {
+    margin: 15px 0;
+    position: relative;
+    top: 20px;
+}
+
+header .menu nav>ul>li>ul>li>a {
+    color: #353535;
+    font-size: 1.8rem;
+    font-weight: 400;
+    transition: .2s;
+}
+
+/* 글자 호버 효과 */
+header .menu nav>ul>li>ul>li:hover>a {
+    color: #DB5800;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+/* main */
+
+main {
+    position: relative;
+    width: 100%;
+    height: auto;
+}
+
+main .inner {
+    margin: 0 auto;
+}
+
+section {
+    width: 80%;
+    height: 762px;
+    margin: 200px auto;
+}
+
+/* section1 섹션1*/
+.sec1 {
+    width: 100%;
+    height: 100vh;
+    margin: 0 auto;
+    background-color: gray;
+    position: relative;
+}
+
+.sec1 video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sec1 .logoimg {
+    position: absolute;
+    display: block;
+    bottom: 6rem;
+    left: 50%;
+    transform: translate(-50%, 0);
+    transition: 1s;
+}
+
+.sec1 .logoimg.hidden {
+    opacity: 0;
+}
+
+.sec1 .arrow-box {
+    position: absolute;
+    bottom: 4rem;
+    left: 50%;
+    transform: translate(-50%, 0);
+    animation: arrow 1s linear infinite;
+}
+
+.sec1 .arrow-box.hidden {
+    display: none;
+}
+
+.sec1 .mobiletext {
+    position: absolute;
+    bottom: 41%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    width: 90%;
+    margin: 0 auto;
+    object-fit: none;
+    object-position: left;
+    display: none;
+}
+
+@keyframes arrow {
+    0% {
+        transform: translate(-50%, 0);
+        opacity: 0;
+    }
+
+    60% {
+        opacity: .5;
+    }
+
+    70% {
+        opacity: .5;
+    }
+
+    100% {
+        transform: translate(-50%, 100%);
+        opacity: 0;
+    }
+}
+
+.sec1 .arrow {
+    width: 20px;
+    height: 20px;
+    border-bottom: 2px solid white;
+    border-right: 2px solid white;
+    transform: rotate(45deg);
+}
+
+
+/* section4 섹션4 */
+.sec4 {
+    position: relative;
+}
+
+.sec4 .box {
+    width: 10%;
+    height: 202%;
+    background-color: #DB5800;
+    position: absolute;
+    top: -18%;
+    left: -6%;
+    z-index: -9;
+}
+
+/* 배너 타이틀 */
+.banner>ul {
+    width: auto;
+    height: 762px;
+    position: relative;
+}
+
+.banner>ul>li {
+    font-family: 'tarantino';
+    font-size: 8rem;
+    margin-bottom: 5px;
+    width: 0px;
+    background-color: #DB5800;
+    transition: .5s;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.banner>ul>li>ul {
+    display: flex;
+    align-items: end;
+    gap: 15px;
+}
+
+.banner>ul>li:nth-child(1).on {
+    width: 405px;
+}
+
+.banner>ul>li:nth-child(2).on {
+    width: 380px;
+}
+
+.banner>ul>li:nth-child(3).on {
+    width: 420px;
+}
+
+.banner>ul>li:nth-child(4).on {
+    width: 365px;
+}
+
+/* ul li 부분 */
+.banner>ul>li>ul {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+}
+
+/* 배너 내용 */
+.banner>ul>li>ul>li:nth-child(1) {
+    font-family: 'pretendard';
+    font-size: 1.6rem;
+    width: 210px;
+    overflow: hidden;
+    text-align: right;
+    line-height: 150%;
+    /* 말줄임표 처리 왜 됐다 안됐다하지?
+    > width 값을 %가 아니라 px로 주니까 해결됨*/
+    overflow-wrap: normal;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+}
+
+.banner>ul>li>ul>li:nth-child(1)>span {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* 배너 이미지 */
+.banner>ul>li>ul>li:nth-child(2) {
+    width: 60%;
+}
+
+.sec4 img {
+    display: block;
+    width: 800px;
+    height: 450px;
+    object-fit: cover;
+}
+
+/* 모바일 영역 시작 */
+.mobile {
+    display: none;
+}
+
+/* 모바일 타이틀 */
+h1.mobile-title {
+    width: 100%;
+    text-align: center;
+    font-size: 2.1rem;
+    font-family: 'pretenadard';
+    font-weight: 700;
+    position: absolute;
+    top: 16%;
+    color: black;
+}
+
+.banner-mobile {
+    width: 100%;
+    position: absolute;
+    top: 46%;
+    transform: translate(0, -50%);
+    display: none;
+}
+
+/* 모바일 이미지 영역 */
+.swiper {
+    width: 100%;
+    height: 210px;
+}
+
+.swiper-slide {
+    text-align: center;
+    background: #444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80%;
+    opacity: .5;
+    transition: opacity .5s;
+}
+
+.swiper-slide-active {
+    opacity: 1;
+}
+
+.swiper-slide:nth-child(1) {
+    background: url(../images/sec4/banner1.jpg) no-repeat center/cover;
+}
+
+.swiper-slide:nth-child(2) {
+    background: url(../images/sec4/banner2.jpg) no-repeat center/cover;
+}
+
+.swiper-slide:nth-child(3) {
+    background: url(../images/sec4/banner3.jpg) no-repeat center/cover;
+}
+
+.swiper-slide:nth-child(4) {
+    background: url(../images/sec4/banner4.jpg) no-repeat center/cover;
+}
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.swiper-pagination {
+    display: none;
+}
+
+/* 모바일 텍스트 영역 */
+.banner-mobile .mobile-text span {
+    font-weight: 600;
+}
+
+.banner-mobile .mobile-text p {
+    font-family: 'pretendard';
+    font-size: 1.7rem;
+    width: 100%;
+    text-align: center;
+    line-height: 150%;
+    word-break: keep-all;
+    position: absolute;
+    bottom: -70px;
+    left: 0;
+    padding: 0 10%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    visibility: hidden;
+    transition: .5s;
+}
+
+.banner-mobile .mobile-text p.on {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 모바일 버튼 영역 */
+a.mobile-btn {
+    width: 90%;
+    padding: 16px 0;
+    font-family: 'pretenadard';
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    color: black;
+    border: 1px solid black;
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+/* section2 섹션2 */
+
+/* section2 영역 시작 */
+.sec2 {
+    position: relative;
+}
+
+.ghost-box {
+    width: 75%;
+    height: 100%;
+    background-color: #DB5800;
+    position: absolute;
+    right: 0;
+}
+
+.sec2 .pic-box {
+    width: 75%;
+    height: 88%;
+    /* background-color: red; */
+    position: absolute;
+    left: 0;
+    top: 70px;
+    background: url(../images/sec2/moto1.jpg) no-repeat center/cover;
+
+}
+
+.sec2 .hover-effect {
+    width: 66.7%;
+    height: 100%;
+    background-color: #DB5800;
+    position: absolute;
+    right: 0;
+    mix-blend-mode: multiply;
+    opacity: .8;
+    transition: .5s;
+}
+
+.sec2 .hover-effect:hover {
+    opacity: 0;
+}
+
+.sec2 .pic-box:hover~.hover-effect {
+    opacity: 0;
+}
+
+.num {
+    font-weight: 400;
+    position: absolute;
+    right: 10px;
+    color: white;
+    top: 30px;
+    padding-right: 20px;
+}
+
+.sec2 .logo {
+    width: 900px;
+    height: 200px;
+    position: absolute;
+    right: 34px;
+    top: 60px;
+    background-color: yellowgreen;
+    background: url(../images/sec2/logo.png) no-repeat center/contain;
+    object-fit: contain;
+}
+
+.sec2 p {
+    position: absolute;
+    right: 34px;
+    top: 210px;
+    font-size: 2rem;
+    font-family: 'pretendard';
+    line-height: 150%;
+    color: white;
+}
+
+.sec2 .pic-box .arrow {
+    width: 46px;
+    height: 46px;
+    position: absolute;
+    right: 20px;
+    bottom: 30px;
+    background: url('../images/Arrow\ right-circle\ \(1\).png');
+}
+
+/* section2 모바일 영역 */
+.sec2 .mobile {
+    display: none;
+}
+
+.sec2 .mobile-text {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+/* 고탑 버튼 */
+.gotop-box {
+    position: sticky;
+    width: 95%;
+    left: 2.5%;
+    bottom: 0;
+    height: 0px;
+    z-index:99;
+}
+
+.gotop {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    right: 0;
+    bottom: 30px;
+    border: 3px solid #DB5800;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: .5;
+    display: none;
+}
+
+.gotop:hover {
+    opacity: .8;
+}
+
+.gotop::before {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-top: 3px solid #DB5800;
+    border-left: 3px solid #DB5800;
+    left: 50%;
+    top: 60%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    transition: .5s;
+}
+
+/* section3 섹션3 */
+
+/* section3 영역 시작 */
+.sec3 {
+    position: relative;
+}
+
+.sec3 .bg {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: url('../images/sec3/moto1.png') no-repeat center/contain;
+    animation: zizic 1s linear infinite;
+}
+
+@keyframes zizic {
+    50% {
+        background: url('../images/sec3/moto1.png') no-repeat center/contain;
+    }
+
+    50% {
+        background: url('../images/sec3/moto2.png') no-repeat center/contain;
+
+    }
+}
+
+/* 2025 */
+.sec3 .title-box1 {
+    font-family: 'tarantino';
+    position: absolute;
+    left: 35%;
+    top: 5%;
+}
+
+/* FAT BOY */
+.sec3 .title-box2 {
+    font-family: 'tarantino';
+    position: absolute;
+    right: 25%;
+    top: 17%;
+}
+
+/* /GRAY GHOST */
+.sec3 .title-box3 {
+    font-family: 'tarantino';
+    position: absolute;
+    left: 15%;
+    top: 29%;
+
+}
+
+/* 할리 데이비슨의 베스트 셀러를 직접 시승 해보세요 */
+.sec3 .text-box1 {
+    color: white;
+    position: absolute;
+    right: 13%;
+    bottom: 20%;
+    font-size: 2rem;
+    background-color: #DB5800;
+    padding: 2px 10px;
+    font-family: 'pretendard';
+
+}
+
+/* 시승 신청하기 */
+.sec3 .text-box2 {
+    color: white;
+    position: absolute;
+    right: 13%;
+    bottom: 15.5%;
+    font-size: 2rem;
+    background-color: #DB5800;
+    padding: 2px 10px;
+    font-family: 'pretendard';
+
+}
+
+/* 모바일 영역 */
+.sec3 .mobile {
+    display: none;
+}
+
+.sec3 .mobile-text {
+    width: 90%;
+    top: 68%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    text-align: center;
+    font-size: 1.7rem;
+    color: black;
+    position: absolute;
+    word-break: keep-all;
+}
+
+
+/* 이 아래는 병합 시 삭제 */
+h1.mobile-title {
+    width: 100%;
+    text-align: center;
+    font-size: 2.1rem;
+    font-family: 'pretenadard';
+    font-weight: 700;
+    position: absolute;
+    top: 16%;
+}
+
+/* 모바일 버튼 영역 */
+a.mobile-btn {
+    width: 90%;
+    padding: 16px 0;
+    font-family: 'pretenadard';
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    color: black;
+    border: 1px solid black;
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* section5 섹션5 */
+
+/* section5 */
+.section5wrap {
+    width: 100%;
+    overflow: hidden;
+}
+
+.sec5 {
+    height: 150%;
+    position: relative;
+}
+
+.sec5ImgBox {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 670px;
+    height: 1400px;
+    gap: 50px;
+}
+
+.sec5ImgBox .imgBox {
+    z-index: 10;
+}
+
+.sec5ImgBox .imgBox:nth-child(1) {
+    background: url(../images/sec5/hdkimg1.jpg) no-repeat center/cover;
+    transform: rotate(14.26deg);
+}
+
+.sec5ImgBox .imgBox:nth-child(2) {
+    background: url(../images/sec5/hdkimg2.jpg) no-repeat center/cover;
+    transform: rotate(-11.5deg);
+}
+
+.sec5ImgBox .imgBox:nth-child(3) {
+    background: url(../images/sec5/hdkimg3.jpg) no-repeat center/cover;
+    transform: rotate(-20.41deg);
+}
+
+.sec5ImgBox .imgBox:nth-child(4) {
+    background: url(../images/sec5/hdkimg4.jpg) no-repeat center/cover;
+    transform: rotate(7.52deg);
+}
+
+.sec5ImgBox .imgBox:nth-child(5) {
+    background: url(../images/sec5/hdkimg5.jpg) no-repeat center/cover;
+    transform: rotate(14.26deg);
+}
+
+.sec5ImgBox .imgBox:nth-child(6) {
+    background: url(../images/sec5/hdkimg6.jpg) no-repeat center/cover;
+    transform: rotate(-17.1deg);
+}
+
+.sec5ImgBox .imgBox:nth-child(7) {
+    background: url(../images/sec5/hdkimg7.jpg) no-repeat center/cover;
+    transform: rotate(-3.78deg);
+}
+
+.sec5ImgBox .imgBox:nth-child(8) {
+    background: url(../images/sec5/hdkimg8.jpg) no-repeat center/cover;
+    display: none;
+}
+
+.sec5ImgBox .imgBox:nth-child(9) {
+    background: url(../images/sec5/hdkimg9.jpg) no-repeat center/cover;
+    display: none;
+}
+
+.sec5ImgBox .imgBox:nth-child(2n) {
+    position: relative;
+    top: 50%;
+}
+
+.sec5 .txtImg {
+    background-repeat: no-repeat;
+    background-size: contain;
+    position: absolute;
+}
+
+.sec5 .sec5Txt1 {
+    background-image: url(../images/sec5/harlaytxt.png);
+    width: 446px;
+    height: 106px;
+    top: 15px;
+    left: 459px;
+    z-index: 10;
+}
+
+.sec5 .sec5Txt2 {
+    background-image: url(../images/sec5/davidsontxt.png);
+    width: 565px;
+    height: 150px;
+    top: 470px;
+    left: -246px;
+    z-index: 10;
+}
+
+.sec5 .sec5Txt3 {
+    background-image: url(../images/sec5/koreatxt.png);
+    width: 400px;
+    height: 132px;
+    top: 1250px;
+    left: -193px;
+    z-index: 10;
+}
+
+.sec5 .sec5Txt4 {
+    background-image: url(../images/sec5/logotxt.png);
+    width: 170px;
+    height: 130px;
+    top: 696px;
+    left: 517px;
+    z-index: 10;
+    transform: rotate(-11.17deg);
+}
+
+.sec5 .bgTxt p {
+    font-size: 22rem;
+    font-family: 'quetine';
+    color: #DB5800;
+    position: absolute;
+    top: 120px;
+    right: -90px;
+    mix-blend-mode: multiply;
+}
+
+.sec5 .txtbox {
+    height: 24px;
+    position: absolute;
+    z-index: inherit;
+}
+
+.sec5 .txtbox .sec5txt {
+    position: absolute;
+    top: 0;
+    z-index: -9;
+    height: 100%;
+    width: 7px;
+    background-color: #DB5800;
+    transition: all .3s;
+}
+
+.sec5 .txtbox a {
+    font-size: 2rem;
+    color: #000;
+    white-space: nowrap;
+    margin-left: 15px;
+}
+
+.sec5 .txt1 {
+    top: 605px;
+    right: 15%;
+}
+
+.sec5 .txt1:hover .sec5txt {
+    width: 100%;
+}
+
+.sec5 .txt2 {
+    top: 735px;
+    right: 0;
+}
+
+.sec5 .txt2:hover .sec5txt {
+    width: 100%;
+}
+
+.sec5 .txt3 {
+    top: 1159px;
+    right: 20%;
+}
+
+.sec5 .txt3:hover .sec5txt {
+    width: 100%;
+}
+
+.sec5 .txt4 {
+    top: 1279px;
+    right: 0;
+}
+
+.sec5 .txt4:hover .sec5txt {
+    width: 100%;
+}
+
+.sec5 .txt5 {
+    top: 1364px;
+    right: 23%;
+}
+
+.sec5 .txt5:hover .sec5txt {
+    width: 100%;
+}
+
+.mobile-title {
+    display: none;
+}
+
+/* footer 시작 */
+footer {
+    width: 100%;
+    height: 256px;
+    background-color: #000;
+    color: #fff;
+}
+
+footer .inner {
+    margin: 0 auto;
+    padding: 30px 40px 0 40px;
+}
+
+footer .inner .fTop {
+    width: 100%;
+    height: 145px;
+    border-bottom: 1px solid #b3b3b3;
+    position: relative;
+}
+
+footer .inner .fTop .logo {
+    width: 500px;
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+footer .inner .fTop .fContent {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    bottom: 15px;
+}
+
+footer .inner .fTop .fContent .fLeft {
+    display: flex;
+    flex-wrap: wrap;
+    width: 663px;
+    height: 38px;
+    gap: 10px;
+}
+
+footer .inner .fTop .fContent .fLeft li {
+    font-size: 1.4rem;
+}
+
+footer .inner .fTop .fContent .fLeft li a {
+    font-size: 1.4rem;
+    color: #fff;
+}
+
+footer .fRight {
+    width: 226px;
+    height: 32px;
+    border: 1px solid #fff;
+    position: relative;
+    cursor: pointer;
+}
+
+footer .fRight .familybtn p {
+    font-size: 1.2rem;
+    line-height: 32px;
+    position: absolute;
+    left: 13px;
+}
+
+footer .familybtn .arrow {
+    width: 8px;
+    height: 8px;
+    border-top: 1px solid #fff;
+    border-left: 1px solid #fff;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 50%;
+    right: 13px;
+}
+
+footer .familybtn .arrow.active {
+    transform: rotate(-135deg);
+    top: 25%;
+}
+
+footer .fRight ul {
+    font-size: 1.2rem;
+    line-height: 32px;
+    position: absolute;
+    width: 226px;
+    height: 96px;
+    background-color: #fff;
+    color: #000;
+    border: 1px solid #fff;
+    top: -96px;
+    left: -1px;
+    cursor: pointer;
+    display: none;
+}
+
+footer .fRight ul li {
+    padding-left: 13px;
+}
+
+footer .fRight ul li:hover {
+    background-color: #b3b3b3;
+}
+
+footer .fBottom {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+footer .fBottom .fTextbox {
+    padding-top: 10px;
+}
+
+footer .fBottom .fTextbox p {
+    font-size: 1.2rem;
+    padding-bottom: 5px;
+}
+
+footer .fBottom .fTextbox p img {
+    width: 170px;
+    height: 9px;
+}
+
+footer .fBottom .fIconbox {
+    display: flex;
+    justify-content: space-between;
+    width: 95px;
+    height: 25px;
+}
+
+footer .fBottom .fIconbox .fIcon {
+    padding-top: 10px;
+    font-size: 2.5rem;
+    color: #b3b3b3;
+    cursor: pointer;
+}
